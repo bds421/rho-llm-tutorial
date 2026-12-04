@@ -10,7 +10,7 @@ The `rho/llm` library provides a unified interface for interacting with various 
 - **Cloud:** Anthropic (Claude), Google (Gemini), OpenAI, Groq, Mistral, xAI, Perplexity.
 - **Local:** Ollama, vLLM, LM Studio.
 
-This suite contains **29 tutorials and test suites**, plus a root demo (30 Go modules), using **rho-llm v0.20.0**.
+This suite contains **30 tutorials and test suites**, plus a root demo (31 Go modules), using **rho-llm v0.21.0**.
 
 The library source is at [github.com/bds421/rho-llm](https://github.com/bds421/rho-llm).
 
@@ -38,6 +38,7 @@ The tutorials are organized by complexity and feature set:
 | [27](./27_message_threads) | Message Threads | Anthropic message threads through `Session` + `WithMessageThreads()`: delta-only turns, every fallback (expired, already continued, unsupported), `Request.Thread`, `ThreadErrorCode`; fake-server tests and a gated live test. |
 | [28](./28_gemini_frontier) | Gemini 4 & Interactions | Gemini 4 thinking levels (`xhigh`, `minimal`→`low`), caching refusal, long decode across continuation hops, new finish reasons, sampling-key refusal, the opt-in `gemini-interactions` preset; fake-server tests and gated live tests. |
 | [29](./29_perplexity_agent) | Perplexity Presets | Sonar (`perplexity`, unchanged) vs the opt-in Agent API (`perplexity-agent`, Responses dialect), separate catalogs, cache-read pricing, Responses stream hardening; offline tests (Agent API shapes are from the docs, not live-verified). |
+| [30](./30_tool_search) | Tool Search | Anthropic deferred tools: the whole catalog with `DeferLoading`, a custom `find_tools` search answering with `NewToolReference`, the `CapabilityToolSearch` check, `ValidateToolSearch`, the refusal on every other provider and the portable fallback (a growing tools array); fake-server tests and gated live tests. |
 
 ## Getting Started
 
@@ -61,7 +62,7 @@ go run main.go
 
 ### Offline Verification
 
-`make build-all` compiles all 30 modules, including test binaries, without running them. `make vet-all` checks every module. `make test-all` also runs tutorial 19's mock-based stress tests and the offline tests of tutorials 23, 24, 25 and 26–29 with the race detector; it does not call any provider. `make test-features-live` adds the live tests of tutorials 26–29 (each skips when its API key is missing). Tutorial 23's CLI explicitly sends the selected image to a provider when run, and tutorial 24's page sends each recording to every configured provider; their tests do not.
+`make build-all` compiles all 31 modules, including test binaries, without running them. `make vet-all` checks every module. `make test-all` also runs tutorial 19's mock-based stress tests and the offline tests of tutorials 23, 24, 25 and 26–30 with the race detector; it does not call any provider. `make test-features-live` adds the live tests of tutorials 26–30 (each skips when its API key is missing). Tutorial 23's CLI explicitly sends the selected image to a provider when run, and tutorial 24's page sends each recording to every configured provider; their tests do not.
 
 Tutorials 20–22 are live benchmarks. Tutorial 20's `-short` flag only reduces the language matrix; it still calls models. Tutorial 21 mocks tools, not model responses. Tutorial 22 also requires a running cloud-ctl HTTP server. Run these suites explicitly when their services and credentials are configured.
 

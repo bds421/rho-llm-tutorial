@@ -1,5 +1,5 @@
 # Feature tutorials with offline (-short) and gated live tests.
-FEATURES := 26_documents 27_message_threads 28_gemini_frontier 29_perplexity_agent
+FEATURES := 26_documents 27_message_threads 28_gemini_frontier 29_perplexity_agent 30_tool_search
 
 TUTORIALS := 01_basic 02_streaming 03_tool_use 04_thinking 05_error_handling \
 	06_cost_and_registry 07_logging_and_middleware 08_auth_pool_failover \
@@ -38,7 +38,7 @@ test-stt:
 test-canary:
 	cd 25_drift_canary && go test -race -count=1 ./...
 
-## test-features: run the offline tests of tutorials 26-29 with race detector
+## test-features: run the offline tests of tutorials 26-30 with race detector
 test-features:
 	@set -e; for dir in $(FEATURES); do \
 		echo "==> Testing $$dir (offline)"; \

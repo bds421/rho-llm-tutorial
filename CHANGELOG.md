@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- 30 `30_tool_search`: Anthropic tool search with deferred tools. The whole
+  catalog goes out with `DeferLoading`, a custom `find_tools` search answers
+  with `NewToolReference` parts, `CapabilityToolSearch` decides between that
+  and the portable fallback (a tools array that grows as tools load), and
+  `ValidateToolSearch` refusals are shown. Offline tests against Anthropic and
+  OpenAI-compatible fakes (wire shape, refusals with no request sent, hostile
+  tool calls, round limit, concurrency) and gated live tests on Claude and
+  OpenAI.
+
+### Changed
+
+- Every module requires rho-llm v0.21.0 (tool search with deferred tools).
+
 ## v0.4.2 — 2026-11-24
 
 ### Changed
