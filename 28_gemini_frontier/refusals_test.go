@@ -11,7 +11,7 @@ import (
 // request (zero HTTP hits), for Complete and Stream. Gemini 3.8 Flash still
 // takes it and sends cachedContent.
 func TestCachedContentRefusedOnGemini4(t *testing.T) {
-	for _, model := range []string{"gemini-4-carbon", "gemini-4-hydrogen", "gemini-4-argon"} {
+	for _, model := range []string{"gemini-4-carbon", "gemini-4-hydrogen", "gemini-4-neon"} {
 		t.Run(model, func(t *testing.T) {
 			f := newFake(t, jsonReply(okBody))
 			c := geminiClient(t, f, model)
@@ -50,7 +50,7 @@ func TestCachedContentStillWorksOnGemini38(t *testing.T) {
 // under generationConfig, so these keys are a 400 "Unknown name" live. The
 // library refuses them on every Gemini model, before the request.
 func TestSamplingParamsKeysRefused(t *testing.T) {
-	models := []string{"gemini-2.5-flash", "gemini-3.8-flash", "gemini-4-carbon", "gemini-4-hydrogen"}
+	models := []string{"gemini-2.5-flash-lite", "gemini-3.8-flash", "gemini-4-carbon", "gemini-4-hydrogen"}
 	keys := []string{"temperature", "top_p", "top_k", "topP", "topK"}
 	for _, model := range models {
 		for _, key := range keys {
@@ -82,7 +82,7 @@ func TestSamplingParamsKeysRefused(t *testing.T) {
 // a refused key hidden among legitimate ones still stops the whole request.
 func TestSamplingParamsHostileShapes(t *testing.T) {
 	f := newFake(t, jsonReply(okBody))
-	c := geminiClient(t, f, "gemini-2.5-flash")
+	c := geminiClient(t, f, "gemini-2.5-flash-lite")
 
 	for name, params := range map[string]map[string]any{
 		"nil":   nil,
@@ -114,9 +114,9 @@ func TestSamplingParamsHostileShapes(t *testing.T) {
 func TestRequestTemperatureVersusSamplingParams(t *testing.T) {
 	temp := 0.3
 
-	t.Run("gemini-2.5-flash takes it", func(t *testing.T) {
+	t.Run("gemini-2.5-flash-lite takes it", func(t *testing.T) {
 		f := newFake(t, jsonReply(okBody))
-		c := geminiClient(t, f, "gemini-2.5-flash")
+		c := geminiClient(t, f, "gemini-2.5-flash-lite")
 		req := userReq("hi")
 		req.Temperature = &temp
 		if _, err := c.Complete(t.Context(), req); err != nil {
@@ -161,7 +161,7 @@ func TestEffortRefusedOnGemini(t *testing.T) {
 // The Gemini 4 rows exist in the registry with sane shape: per-request output
 // limit below the context window (long decode continues past it).
 func TestGemini4RegistryRows(t *testing.T) {
-	for _, id := range []string{"gemini-4-carbon", "gemini-4-hydrogen", "gemini-4-argon", "gemini-4-neon"} {
+	for _, id := range []string{"gemini-4-carbon", "gemini-4-hydrogen", "gemini-4-neon"} {
 		info, ok := llm.GetModelInfo(id)
 		if !ok {
 			t.Fatalf("%s missing from the registry", id)

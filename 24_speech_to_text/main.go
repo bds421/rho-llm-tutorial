@@ -52,6 +52,7 @@ type candidate struct {
 
 var candidates = []candidate{
 	{ID: "gemini-transcribe", Vendor: "Google", Label: "Gemini 3.5 Transcribe", Provider: "gemini", Model: "gemini-3.5-transcribe", KeyEnv: "GEMINI_API_KEY", FullLanguage: true, USDPerMinute: 0.005},
+	{ID: "gemini-transcribe-1", Vendor: "Google", Label: "Gemini Transcribe 1", Provider: "gemini", Model: "gemini-transcribe-1", KeyEnv: "GEMINI_API_KEY", FullLanguage: true, USDPerMinute: 0.0031},
 	{ID: "gemini-flash-lite", Vendor: "Google", Label: "Gemini 3.5 Flash Lite (multimodal prompt)", Provider: "gemini", Model: "gemini-3.5-flash-lite", KeyEnv: "GEMINI_API_KEY", FullLanguage: true, USDPerMinute: 0.0006},
 	{ID: "openai-transcribe", Vendor: "OpenAI", Label: "GPT Transcribe", Provider: "openai", Model: "gpt-transcribe", KeyEnv: "OPENAI_API_KEY", USDPerMinute: 0.0045},
 	{ID: "openai-mini", Vendor: "OpenAI", Label: "GPT-4o mini Transcribe", Provider: "openai", Model: "gpt-4o-mini-transcribe", KeyEnv: "OPENAI_API_KEY", USDPerMinute: 0.003},

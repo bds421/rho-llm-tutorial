@@ -6,6 +6,7 @@ and shows the results side by side.
 
 | Column | Provider / model | Vocabulary goes to |
 |---|---|---|
+| Google | `gemini-transcribe-1` (dedicated STT, 2026-12-10, up to 8 h of audio) | `customVocabulary` |
 | Google | `gemini-3.5-transcribe` (dedicated STT) | `customVocabulary` |
 | Google | `gemini-3.5-flash-lite` (multimodal chat model asked to transcribe) | the instruction |
 | OpenAI | `gpt-transcribe`, `gpt-4o-mini-transcribe` | Whisper-style `prompt` |
@@ -34,7 +35,8 @@ latency and transcript or error, plus a request line with status and size.
 
 Every Stop/Transcribe sends the clip to **every** configured model and spends
 API credit on each. The cost column uses approximate list prices per audio
-minute (October 2026), for comparison only: Gemini 3.5 Transcribe ≈ $0.005,
+minute (October 2026), for comparison only: Gemini Transcribe 1 ≈ $0.0031
+(December 2026: $1.25 / 1M audio input, $7.50 / 1M output), Gemini 3.5 Transcribe ≈ $0.005,
 Gemini 3.5 Flash Lite ≈ $0.0006 (audio tokens), gpt-transcribe ≈ $0.0045,
 gpt-4o-mini-transcribe ≈ $0.003, Grok ≈ $0.0017. Check the providers' pricing
 pages before relying on them.

@@ -1,10 +1,12 @@
 # 28 — Gemini frontier: Gemini 4, long decode, the Interactions API
 
-Covers what rho-llm v0.19.0 and v0.20.0 added for Google's newest surface.
+Covers what rho-llm v0.19.0 and v0.20.0 added for Google's newest surface, and the
+v0.21.1 retirement of the IDs Google now routes to another model.
 
 | Topic | Behaviour |
 |---|---|
-| Models | `gemini-4-carbon`, `gemini-4-hydrogen` (1,048,576-token window; `ModelInfo.MaxTokens` is the *per-request* output limit) |
+| Models | `gemini-4-carbon`, `gemini-4-hydrogen`, `gemini-4-neon` (1,048,576-token window; `ModelInfo.MaxTokens` is the *per-request* output limit) |
+| Routed IDs | Google serves `gemini-2.5-pro` as `gemini-3.8-flash`, `gemini-2.5-flash` as `gemini-3.5-flash-lite` (2026-12-01) and `gemini-4-argon` as `gemini-4-carbon` (2026-12-15), billed at the target's rates. Since rho-llm v0.21.1 they are retired: a request fails before the wire naming the successor (`RetiredModelReplacement`), on both protocols (`retired_test.go`). `gemini-2.5-flash-lite` is not affected. |
 | Thinking levels | `xhigh` exists on Hydrogen and Neon (`ThinkingXHigh`/`ThinkingMax` send `high` elsewhere). `minimal` is a 400 on 3.8 Flash, 3.7 Flash and every Gemini 4 model, so it is sent as `low`. |
 | Caching | Gemini 4 has no explicit caching: `Request.CachedContent` is refused before the request. |
 | Long decode | A Gemini 4 hop can end with `finishReason: CONTINUATION` + `continuationToken`. The adapter resends the same request with the token (top level, contents unchanged), joins text and tool calls, sums usage, stops at 64 hops (reported as `max_tokens`). Works for `Complete` and `Stream`. |

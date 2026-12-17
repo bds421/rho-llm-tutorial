@@ -59,7 +59,15 @@ func main() {
 	// decode) up to the shared context window, so a bigger Request.MaxTokens is
 	// not clamped to it.
 	turn := llm.CostInput{Model: "gemini-4-hydrogen", InputTokens: 20_000, CacheReadTokens: 80_000, OutputTokens: 40_000, ThinkingTokens: 15_000}
-	fmt.Printf("  a long-decode turn on Hydrogen (20k in, 80k cached, 40k out, 15k thinking) ~ $%.4f\n\n", llm.EstimateCost(turn))
+	fmt.Printf("  a long-decode turn on Hydrogen (20k in, 80k cached, 40k out, 15k thinking) ~ $%.4f\n", llm.EstimateCost(turn))
+	// Google routes these IDs to another model at that model's rates, so
+	// rho-llm v0.21.1 retires them: a request names the successor instead.
+	for _, id := range []string{"gemini-2.5-pro", "gemini-2.5-flash", "gemini-4-argon"} {
+		if next, retired := llm.RetiredModelReplacement(id); retired {
+			fmt.Printf("  %-18s retired (routed by Google) -> use %s\n", id, next)
+		}
+	}
+	fmt.Println()
 
 	// =========================================================================
 	// Step 2: Which wire protocol does a provider name select?
@@ -104,11 +112,11 @@ func main() {
 	// SamplingParams is merged at the TOP level of the body; Gemini keeps
 	// sampling inside generationConfig, so a top-level key is a 400 "Unknown name".
 	for _, key := range []string{"temperature", "topK"} {
-		_, err = offline("gemini-2.5-flash").Complete(ctx, llm.Request{Messages: hello, SamplingParams: map[string]any{key: 0.5}})
-		show(fmt.Sprintf("gemini-2.5-flash + SamplingParams[%q]", key), err)
+		_, err = offline("gemini-2.5-flash-lite").Complete(ctx, llm.Request{Messages: hello, SamplingParams: map[string]any{key: 0.5}})
+		show(fmt.Sprintf("gemini-2.5-flash-lite + SamplingParams[%q]", key), err)
 	}
 
-	// The typed field is the way. gemini-2.5-flash takes it (it goes into
+	// The typed field is the way. gemini-2.5-flash-lite takes it (it goes into
 	// generationConfig); the models that dropped sampling controls refuse it
 	// up front instead of sending a value Google ignores.
 	temp := 0.2

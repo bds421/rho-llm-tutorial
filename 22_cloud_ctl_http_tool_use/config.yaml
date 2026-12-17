@@ -57,7 +57,7 @@ models:
     api_key_env: "GEMINI_API_KEY"
     timeout_seconds: 180
   - provider: "gemini"
-    model: "gemini-4-argon"
+    model: "gemini-4-carbon"
     api_key_env: "GEMINI_API_KEY"
     timeout_seconds: 180
 

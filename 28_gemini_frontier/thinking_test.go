@@ -29,8 +29,6 @@ func TestThinkingLevelOnTheWire(t *testing.T) {
 		{"gemini-4-carbon", llm.ThinkingXHigh, "high"},
 		{"gemini-4-carbon", llm.ThinkingMax, "high"},
 		{"gemini-4-carbon", llm.ThinkingMinimal, "low"},
-		{"gemini-4-argon", llm.ThinkingMinimal, "low"},
-		{"gemini-4-argon", llm.ThinkingXHigh, "high"},
 		{"gemini-3.8-flash", llm.ThinkingXHigh, "high"},
 		{"gemini-3.8-flash", llm.ThinkingMax, "high"},
 		{"gemini-3.8-flash", llm.ThinkingMinimal, "low"},

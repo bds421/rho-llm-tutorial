@@ -1,5 +1,34 @@
 # Changelog
 
+## v0.5.1 — 2026-12-17
+
+### Added
+
+- 31 `31_input_drop`: `ErrInputDropped`, OpenAI Responses completing a turn
+  whose large input it discarded. Offline walkthrough and hostile tests against
+  a fake Responses server (exact threshold, runes not bytes, cache reads, what
+  counts as text, a pooled client with retries sends once, hostile arguments,
+  concurrency) and a gated live test. The overflow test found a rho-llm bug,
+  fixed in v0.21.1 before release.
+- 24 `24_speech_to_text`: a Gemini Transcribe 1 column, a wire test for it
+  (dedicated request shape, prompt refused, hostile replies, silence is an
+  empty transcript), a gated live test on a synthetic clip, and a check that
+  every column names a registered, unretired transcription model.
+- 28 `28_gemini_frontier`: the retired IDs Google routes to another model
+  (`gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-4-argon`) are refused before
+  the request on both protocols, naming the successor (`retired_test.go`).
+
+### Changed
+
+- Every module requires rho-llm v0.21.1: the 2026-12-17 registry sweep,
+  Gemini Transcribe 1, Go 1.26.12, `ErrInputDropped`.
+- 28: fixtures moved off the retired IDs (`gemini-2.5-flash-lite` keeps the
+  sampling-controls contrast, Neon replaces Argon in the Gemini 4 lists).
+- 06: the alias table marks `grok-code` as retired (`grok-build-0.1`, use
+  `grok-4.7`) via `RetiredModelReplacement`.
+- 20, 21, 22: configs drop `gemini-4-argon` (21 and 22 use `gemini-4-carbon`)
+  and `grok-build-0.1`; the comments name the retired models.
+
 ## v0.5.0
 
 ### Added

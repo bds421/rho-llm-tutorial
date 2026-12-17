@@ -24,6 +24,13 @@ func main() {
 	fmt.Println("=== Alias Resolution ===")
 	for _, alias := range aliases {
 		resolved := llm.ResolveModelAlias(alias)
+		// An alias can outlive its model: grok-code still resolves to
+		// grok-build-0.1, which xAI retired, so a request fails naming the
+		// successor. RetiredModelReplacement tells you before you send one.
+		if next, retired := llm.RetiredModelReplacement(alias); retired {
+			fmt.Printf("  %-20s -> %s (retired, use %s)\n", alias, resolved, next)
+			continue
+		}
 		fmt.Printf("  %-20s -> %s\n", alias, resolved)
 	}
 	fmt.Println()
